@@ -1,0 +1,42 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: main
+  namespace: dev
+spec:
+  defaultBackend:
+    service:
+      name: default
+      port:
+        name: http
+  ingressClassName: traefik
+  rules:
+  - host: web.lab
+    http:
+      paths:
+      - backend:
+          service:
+            name: web
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  - host: api.lab
+    http:
+      paths:
+      - backend:
+          service:
+            name: api
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  - http:
+      paths:
+      - backend:
+          service:
+            name: default
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
